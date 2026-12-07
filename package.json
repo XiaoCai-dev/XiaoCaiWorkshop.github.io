@@ -1,15 +1,14 @@
 {
-  "name": "blog",
-  "type": "module",
+  "name": "xiaocai-workshop",
   "version": "0.0.1",
-  "engines": {
-    "node": ">=22.12.0"
-  },
+  "private": true,
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro",
+    "dev": "docusaurus start",
+    "start": "docusaurus start",
+    "build": "docusaurus build",
+    "serve": "docusaurus serve",
+    "clear": "docusaurus clear",
+    "typecheck": "tsc --noEmit",
     "new": "node scripts/new.mjs",
     "add-project": "node scripts/new.mjs project",
     "add-doc": "node scripts/new.mjs doc",
@@ -18,12 +17,34 @@
     "del-doc": "node scripts/new.mjs delete doc"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "^7.3.1",
-    "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.3.2",
-    "tailwindcss": "^4.3.3"
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@mdx-js/react": "^3.0.0",
+    "clsx": "^2.1.1",
+    "prism-react-renderer": "^2.4.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
-  "allowScripts": {
-    "esbuild": true
+  "devDependencies": {
+    "@docusaurus/module-type-aliases": "3.10.2",
+    "@docusaurus/tsconfig": "3.10.2",
+    "@docusaurus/types": "3.10.2",
+    "@types/react": "^18.3.0",
+    "typescript": "~5.6.3"
+  },
+  "engines": {
+    "node": ">=18.0"
+  },
+  "browserslist": {
+    "production": [
+      ">0.5%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 3 chrome version",
+      "last 3 firefox version",
+      "last 5 safari version"
+    ]
   }
 }

@@ -3,12 +3,11 @@ export type Lang = 'zh' | 'en';
 export const DEFAULT_LANG: Lang = 'zh';
 
 /**
- * UI strings for the site chrome (nav, hero, labels). Markdown content is not
- * translated — it renders as written in the vault. Default language is Chinese.
+ * 站点外壳（导航、首页、标签）的中英文案。
+ * 正文内容不翻译 —— 写什么渲染什么，和原来一致。
  *
- * In components, render the default-lang string server-side and tag the element
- * with `data-i18n="<key>"` (or `data-i18n-placeholder` for inputs). The client
- * script in BaseLayout swaps these based on the persisted language.
+ * 组件里先用 t() 渲染默认语言，再给元素打上 data-i18n="<key>"，
+ * 客户端脚本（src/clientModules/i18n.ts）会按 localStorage 里的选择替换。
  */
 export const UI: Record<Lang, Record<string, string>> = {
   zh: {
@@ -31,12 +30,11 @@ export const UI: Record<Lang, Record<string, string>> = {
 
     'project.files': '文件',
     'project.search': '搜索文件…',
+    'project.noResults': '没有匹配的文件',
     'project.onThisPage': '本页目录',
     'project.noSections': '暂无章节',
     'project.backToList': '← 项目',
     'project.backToProject': '← 返回',
-    'project.noReadme':
-      '这个项目还没有 README。在 Obsidian 的项目文件夹里添加 README.md，它就会出现在这里。',
 
     'lang.zh': '中',
     'lang.en': 'EN',
@@ -49,11 +47,13 @@ export const UI: Record<Lang, Record<string, string>> = {
     'home.greetingPrefix': "Hi, I'm",
     'home.greetingSuffix': '.',
     'home.role': 'Agent Developer & Builder.',
-    'home.tagline': 'I build AI agents, tools and products that turn ideas into something real.',
+    'home.tagline':
+      'I build AI agents, tools and products that turn ideas into something real.',
     'home.welcome': 'Welcome to my little corner.',
 
     'about.label': 'About',
-    'about.body': 'I work on AI agents, backend systems, and products that turn ideas into reality.',
+    'about.body':
+      'I work on AI agents, backend systems, and products that turn ideas into reality.',
     'about.exploring': 'Currently exploring',
 
     'projects.label': 'Projects',
@@ -61,19 +61,18 @@ export const UI: Record<Lang, Record<string, string>> = {
 
     'project.files': 'Files',
     'project.search': 'Search files…',
+    'project.noResults': 'No matching files',
     'project.onThisPage': 'On this page',
     'project.noSections': 'No sections.',
     'project.backToList': '← Projects',
     'project.backToProject': '← Back to',
-    'project.noReadme':
-      "This project doesn't have a README yet. Add README.md to its folder in Obsidian and it will show up here.",
 
     'lang.zh': '中',
     'lang.en': 'EN',
   },
 };
 
-/** Helper to render the default-lang string server-side. */
+/** 渲染默认语言文案（服务端 / 首屏）。 */
 export function t(key: string): string {
   return UI[DEFAULT_LANG][key] ?? key;
 }

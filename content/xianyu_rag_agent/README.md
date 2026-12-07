@@ -1,3 +1,8 @@
+---
+sidebar_label: 概览
+sidebar_position: 0
+---
+
 # 🤖 Xianyu RAG Agent — 闲鱼智能客服系统（RAG 知识库 + 可视化平台）
 
 [![Python](https://img.shields.io/badge/Python-3.10+-blue)](https://www.python.org/)
