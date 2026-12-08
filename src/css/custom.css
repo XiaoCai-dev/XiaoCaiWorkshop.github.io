@@ -302,13 +302,15 @@ body {
    ========================================================================== */
 
 .page {
+  /* 父级是 flex 容器，不写 width 会按内容收缩，max-width 就不生效了 */
+  width: 100%;
   max-width: 42rem;
   margin: 0 auto;
   padding: 4rem 1.25rem 6rem;
 }
 
 .page--wide {
-  max-width: 48rem;
+  max-width: 68rem;
 }
 
 .page__label {
@@ -349,25 +351,42 @@ body {
   margin-top: 3rem;
 }
 
+/* 关于页的标签组跟着正文左对齐，不沿用首页 hero 的居中 */
+.page .hero__chips {
+  justify-content: flex-start;
+  margin-top: 0.75rem;
+}
+
 /* ==========================================================================
    项目卡片
    ========================================================================== */
 
+/* 一行 3~4 张卡片：容器够宽就自动多排一列，窄屏退回 1 列 */
 .project-grid {
   display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
   gap: 1rem;
   margin-top: 2.5rem;
 }
 
+@media (max-width: 40rem) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .project-card {
-  display: block;
-  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.25rem;
   border: 1px solid var(--line);
-  border-radius: 1rem;
+  border-radius: 0.875rem;
   background: var(--paper);
   color: inherit;
   text-decoration: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease,
+    transform 0.15s ease;
 }
 
 .project-card:hover {
@@ -387,7 +406,7 @@ body {
 .project-card__title {
   margin: 0;
   font-family: var(--ifm-font-family-monospace);
-  font-size: 1.125rem;
+  font-size: 1rem;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
@@ -410,16 +429,21 @@ body {
 }
 
 .project-card__desc {
-  margin: 1rem 0 0;
-  font-size: 14px;
-  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin: 0.75rem 0 0;
+  font-size: 13px;
+  line-height: 1.65;
   color: var(--muted);
 }
 
 .project-card__meta {
-  margin: 1.25rem 0 0;
+  margin: auto 0 0;
+  padding-top: 1rem;
   font-family: var(--ifm-font-family-monospace);
-  font-size: 12px;
+  font-size: 11px;
   color: var(--faint);
 }
 
