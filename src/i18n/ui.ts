@@ -24,6 +24,11 @@ export const UI: Record<Lang, Record<string, string>> = {
     'about.label': '关于',
     'about.body': '我专注于 AI agents、后端系统，以及把想法变成现实的产品。',
     'about.exploring': '目前正在探索',
+    'about.projects': '在做的项目',
+    'about.stack': '技术栈',
+    'about.contact': '联系我',
+    'about.wechat': '微信',
+    'about.allProjects': '全部项目',
 
     'projects.label': '项目',
     'projects.heading': '我正在构建的东西。',
@@ -55,6 +60,11 @@ export const UI: Record<Lang, Record<string, string>> = {
     'about.body':
       'I work on AI agents, backend systems, and products that turn ideas into reality.',
     'about.exploring': 'Currently exploring',
+    'about.projects': 'Things I build',
+    'about.stack': 'Stack',
+    'about.contact': 'Contact',
+    'about.wechat': 'WeChat',
+    'about.allProjects': 'All projects',
 
     'projects.label': 'Projects',
     'projects.heading': "Things I'm building.",

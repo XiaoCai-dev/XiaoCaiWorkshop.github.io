@@ -81,6 +81,9 @@ function readFrontmatter(file: string): Record<string, string | string[]> {
 /** content/README.md 的 frontmatter = 首页 hero 文案（中英双语字段） */
 const home = readFrontmatter(path.join(CONTENT_DIR, 'README.md'));
 
+/** content/about.md 的 frontmatter = 关于页（作品集）内容 */
+const about = readFrontmatter(path.join(CONTENT_DIR, 'about.md'));
+
 /* -------------------------------------------------------------------------- */
 /* 每个 content/<slug>/ 文件夹 = 一个 docs 插件实例                             */
 /* -------------------------------------------------------------------------- */
@@ -138,9 +141,10 @@ const config: Config = {
     locales: ['zh-Hans'],
   },
 
-  // 暴露给页面的数据：首页 hero 文案 + 项目元数据
+  // 暴露给页面的数据：首页 hero 文案 + 关于页内容 + 项目元数据
   customFields: {
     home,
+    about,
     projects,
   },
 

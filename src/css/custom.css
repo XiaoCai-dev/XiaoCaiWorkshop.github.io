@@ -351,10 +351,226 @@ body {
   margin-top: 3rem;
 }
 
-/* 关于页的标签组跟着正文左对齐，不沿用首页 hero 的居中 */
-.page .hero__chips {
+/* ==========================================================================
+   关于页 —— 个人作品集
+   ========================================================================== */
+
+.portfolio {
+  /* 父级是 flex 容器，不写 width 会按内容收缩 */
+  width: 100%;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 4rem 1.25rem 6rem;
+}
+
+.portfolio__title {
+  margin: 0;
+  font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.portfolio__role {
+  margin: 0.6rem 0 0;
+  font-size: 1.0625rem;
+  color: var(--muted);
+}
+
+.portfolio__intro {
+  margin-top: 1.75rem;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.portfolio__intro p {
+  margin: 0 0 0.9rem;
+}
+
+.portfolio__intro p:last-child {
+  margin-bottom: 0;
+}
+
+.portfolio__chips {
   justify-content: flex-start;
-  margin-top: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.portfolio__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn:hover {
+  border-color: var(--line-strong);
+  background: color-mix(in srgb, var(--line) 40%, transparent);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.btn--solid {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.btn--solid:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+  opacity: 0.88;
+}
+
+.portfolio__section {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.portfolio__heading {
+  margin: 0 0 1.25rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.about-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.75rem;
+}
+
+.about-project {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.about-project:hover {
+  border-color: var(--line-strong);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04);
+  color: inherit;
+  text-decoration: none;
+}
+
+.about-project__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.about-project__name {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.about-project__arrow {
+  color: var(--faint);
+  font-size: 13px;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.about-project:hover .about-project__arrow {
+  color: var(--ink);
+  transform: translateX(2px);
+}
+
+.about-project__tagline {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.about-project__meta {
+  margin-top: 0.35rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 11px;
+  color: var(--faint);
+}
+
+.portfolio__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.stack-item {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: 14px;
+}
+
+.contact-list__label {
+  flex-shrink: 0;
+  width: 4.5rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.contact-list a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.contact-list a:hover {
+  border-bottom-color: var(--ink);
+}
+
+.contact-list code {
+  padding: 0;
+  background: none;
+  font-size: 13px;
+  color: var(--muted);
 }
 
 /* ==========================================================================
